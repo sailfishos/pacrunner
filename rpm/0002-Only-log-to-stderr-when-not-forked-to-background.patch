@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Matti Viljanen <matti.viljanen@jolla.com>
+Date: Mon, 14 Dec 2026 13:23:29 +0200
+Subject: [PATCH] Only log to stderr when not forked to background
+
+---
+ src/main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/main.c b/src/main.c
+index f3767e8..79f250b 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -203,7 +203,7 @@ int main(int argc, char *argv[])
+ 
+ 	g_dbus_set_disconnect_function(conn, disconnect_callback, NULL, NULL);
+ 
+-	__pacrunner_log_init(option_debug, option_detach);
++	__pacrunner_log_init(option_debug, !option_detach);
+ 
+ 	__pacrunner_proxy_init();
+ 	__pacrunner_download_init();
